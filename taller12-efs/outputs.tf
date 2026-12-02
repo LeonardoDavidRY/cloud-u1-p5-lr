@@ -20,3 +20,10 @@ output "zonas_disponibilidad" {
   
 }
 */
+output "ips_publicas_instancias" {
+  value = aws_instance.mi_instancia_efs[*].public_ip
+}
+
+output "efs_id" {
+  value = aws_efs_file_system.mi_efs.id
+}
