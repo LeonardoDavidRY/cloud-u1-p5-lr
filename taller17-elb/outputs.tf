@@ -1,22 +1,14 @@
-/*
 output "ids_instancias" {
-    description = "IDs de las instancias creadas"
-    value = aws_instance.mi_instancia_efs[*].id
-  
+  description = "IDs de las instancias creadas"
+  value       = aws_instance.mi_instancia_elb[*].id
 }
-output "cantidad_instancias" {
-    description = "Cantidad de instancias creadas"
-    value = length(aws_instance.mi_instancia_efs)
-  
+
+output "ips_publicas_instancias" {
+  description = "IPs publicas de las instancias creadas"
+  value       = aws_instance.mi_instancia_elb[*].public_ip
 }
-output "ip_publica_instancias" {
-    description = "IPs publicas de las instancias creadas"
-    value = aws_instance.mi_instancia_efs[*].public_ip
-  
-}
+
 output "zonas_disponibilidad" {
-    description = "Zonas de disponibilidad de las instancias creadas"
-    value = aws_instance.mi_instancia_efs[*].availability_zone
-  
+  description = "Zonas de disponibilidad de las instancias creadas"
+  value       = aws_instance.mi_instancia_elb[*].availability_zone
 }
-*/
