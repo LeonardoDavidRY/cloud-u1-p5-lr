@@ -4,6 +4,7 @@ provider "aws" {
 # ==========================================
 # SECURITY GROUP
 # ==========================================
+/*
 resource "aws_security_group" "mi-sg-rds" {
   name        = "mi-security-group-rds"
   description = "Security Group PostgreSQL"
@@ -69,4 +70,9 @@ resource "aws_rds_cluster" "mi-cluster" {
   tags = {
     Name = "Mi-Cluster-PostgreSQL"
   }
+}
+*/
+resource "aws_db_cluster_snapshot" "mi-backup" {
+  db_cluster_identifier = "mi-cluster-postgresql"
+  db_cluster_snapshot_identifier = "mi-snapshot-22122026"
 }
